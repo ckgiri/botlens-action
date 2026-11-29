@@ -1,6 +1,6 @@
 {
   "name": "botlens-action",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "GitHub Action for AI crawlers: check robots.txt changes in pull requests, monitor a live robots.txt, and report AI bot traffic from logs.",
   "license": "MIT",

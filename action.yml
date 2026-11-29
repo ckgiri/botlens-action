@@ -1,4 +1,4 @@
-name: botlens AI crawler check
+name: Botlens AI Crawler Check
 description: Catch robots.txt changes that block AI search bots in PRs, watch your live robots.txt, and report AI bot traffic.
 author: CK Giri
 

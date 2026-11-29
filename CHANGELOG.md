@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Marketplace name is now "Botlens AI Crawler Check". No behaviour changes.
+
 ## 1.0.0
 
 First release, bundled with botlens 1.2.0.
