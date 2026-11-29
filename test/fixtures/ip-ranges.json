@@ -1,0 +1,7 @@
+{
+  "https://openai.com/gptbot.json": { "prefixes": [{ "ipv4Prefix": "20.171.206.0/24" }] },
+  "https://openai.com/searchbot.json": { "prefixes": [{ "ipv4Prefix": "20.42.10.0/24" }] },
+  "https://openai.com/chatgpt-user.json": { "prefixes": [{ "ipv4Prefix": "23.98.142.176/28" }] },
+  "https://www.perplexity.com/perplexitybot.json": { "prefixes": [{ "ipv4Prefix": "44.221.181.248/29" }] },
+  "https://www.perplexity.com/perplexity-user.json": { "prefixes": [{ "ipv4Prefix": "44.208.221.197/32" }] }
+}

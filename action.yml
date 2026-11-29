@@ -1,0 +1,82 @@
+name: botlens AI crawler check
+description: Catch robots.txt changes that block AI search bots in PRs, watch your live robots.txt, and report AI bot traffic.
+author: CK Giri
+
+branding:
+  icon: eye
+  color: purple
+
+inputs:
+  mode:
+    description: "What to run: robots-guard (pull requests), monitor (a live robots.txt) or report (server logs)."
+    required: true
+  github-token:
+    description: "Token for the PR comment and issues. robots-guard needs pull-requests: write; monitor and report (with issue: true) need issues: write."
+    required: false
+    default: ${{ github.token }}
+  fail-on:
+    description: "When to fail the step. robots-guard: none, search-blocked or any-change. monitor: none, violation or change. Comma-separate several."
+    required: false
+    default: none
+  path:
+    description: "robots-guard: robots.txt files to check, comma- or newline-separated. Default: robots.txt, public/, static/, src/ and app/robots.txt, plus Next.js app/robots.ts."
+    required: false
+  comment:
+    description: "robots-guard: post or update one PR comment. false writes the job summary only."
+    required: false
+    default: "true"
+  url:
+    description: "monitor: your site (https://example.com) or its robots.txt URL."
+    required: false
+  expect:
+    description: "monitor: the policy you want, such as \"training: blocked, search: allowed\". Purposes: training, search, user, other, or a bot name like GPTBot."
+    required: false
+  issue-title:
+    description: "monitor: title of the tracking issue (default \"botlens: robots.txt monitor\"). report: title of the report issue (default \"botlens: AI crawler report\")."
+    required: false
+  logs:
+    description: "report: log files or globs, comma- or newline-separated, such as logs/access.log*. .gz files are fine."
+    required: false
+  since:
+    description: "report: only count recent requests: 7d, 24h or a date (2026-11-01)."
+    required: false
+  compare:
+    description: "report: compare the latest N days with the N days before, such as 7d."
+    required: false
+  robots-url:
+    description: "report: your robots.txt URL, to show each bot's policy and count requests to blocked pages."
+    required: false
+  verify:
+    description: "report: check bots against official IP lists and reverse DNS to catch fakes. Downloads public IP lists and makes DNS lookups."
+    required: false
+    default: "false"
+  issue:
+    description: "report: also create or update one issue with the report."
+    required: false
+    default: "false"
+
+outputs:
+  changed:
+    description: "robots-guard, monitor: true when an AI crawler's access changed."
+  search-blocked:
+    description: "robots-guard, monitor: true when an AI search crawler (one that sends visitors) became blocked."
+  violation:
+    description: "monitor: true when robots.txt doesn't match expect."
+  issue-number:
+    description: "monitor, report: the tracking or report issue number."
+  report:
+    description: "The Markdown report (also in the job summary)."
+  requests:
+    description: "report: requests counted."
+  ai-requests:
+    description: "report: requests from AI crawlers."
+  ai-visits:
+    description: "report: visits that came from AI products such as ChatGPT and Perplexity."
+  fake-requests:
+    description: "report: requests from fake AI bots (with verify: true)."
+  stats:
+    description: "report: key numbers as JSON."
+
+runs:
+  using: node24
+  main: dist/index.js

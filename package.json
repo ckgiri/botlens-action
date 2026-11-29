@@ -1,0 +1,35 @@
+{
+  "name": "botlens-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action for AI crawlers: check robots.txt changes in pull requests, monitor a live robots.txt, and report AI bot traffic from logs.",
+  "license": "MIT",
+  "author": "CK Giri <ckgdev@gmail.com>",
+  "homepage": "https://github.com/ckgiri/botlens-action",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/botlens-action.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ckgiri/botlens-action/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "botlens": "1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.2.0"
+  }
+}
